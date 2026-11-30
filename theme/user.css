@@ -1,4 +1,5 @@
-/* Iuer0 — Spicetify theme · iuer0.com aesthetic (dotted grid, HUD frames, blue accent)
+/* Vectorheart — Spicetify theme · Y2K cyber-HUD aesthetic (iuer0.com)
+   Dotted grid, drifting chrome ribbons, thin HUD frames with corner squares, rulers and a blue accent.
    Colours come from color.ini (--spice-* variables), so both schemes share this file.
    Spotify changes its markup often: if something looks off after an update, run
    `spicetify backup apply` and open an issue. */
@@ -8,16 +9,25 @@
   --iu-blue: #2f7cf6;
   --iu-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --iu-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --iu-line: color-mix(in srgb, var(--spice-text) 55%, transparent);
+  --iu-line: color-mix(in srgb, var(--spice-text) 45%, transparent);
   --iu-dot:  color-mix(in srgb, var(--spice-text) 16%, transparent);
 }
 
-/* --- typography --- */
+/* ---------- typography ---------- */
+:root, .encore-dark-theme, .encore-light-theme {
+  --encore-body-font-stack: var(--iu-sans) !important;
+  --encore-title-font-stack: var(--iu-sans) !important;
+}
 body, .Root { font-family: var(--iu-sans) !important; }
 h1, h2, .main-entityHeader-title, [data-testid="entityTitle"] {
   font-family: var(--iu-sans) !important;
   font-weight: 900 !important;
   letter-spacing: -.05em !important;
+}
+/* blue square before section titles, like the "■ IT Student" tag */
+.Root__main-view h2::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 9px 3px 0;
+  background: var(--iu-blue);
 }
 .main-trackList-trackListHeaderRow,
 .main-trackList-rowSectionEnd,
@@ -29,75 +39,133 @@ h1, h2, .main-entityHeader-title, [data-testid="entityTitle"] {
   letter-spacing: .04em;
 }
 
-/* --- dotted-grid background --- */
-.Root__main-view,
-.main-view-container,
-.main-home-content,
-.main-entityHeader-background,
-.main-actionBarBackground-background {
-  background-color: var(--spice-main) !important;
-  background-image: radial-gradient(var(--iu-dot) 1px, transparent 1.3px) !important;
-  background-size: 22px 22px !important;
+/* ---------- accent colour (kills Spotify green) ---------- */
+.encore-bright-accent-set,
+.encore-dark-theme .encore-bright-accent-set,
+.encore-light-theme .encore-bright-accent-set {
+  --background-base: var(--spice-button) !important;
+  --background-highlight: var(--spice-button-active) !important;
+  --background-press: var(--spice-button-active) !important;
+  --text-base: #fff !important;
 }
 
-/* --- HUD frames: 1px lines instead of soft shadows --- */
+/* ---------- main view: dotted grid + "sky" fade + drifting ribbons ---------- */
+.Root__main-view {
+  position: relative; isolation: isolate; overflow: hidden;
+  background-color: var(--spice-main) !important;
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--iu-blue) 26%, transparent), transparent 230px),
+    radial-gradient(var(--iu-dot) 1px, transparent 1.3px) !important;
+  background-size: 100% 100%, 22px 22px !important;
+}
+/* let the grid and ribbons show through Spotify's own coloured headers */
+.main-view-container, .main-view-container__scroll-node-child, .main-home-content,
+.main-home-homeHeader, .main-entityHeader-background, .main-actionBarBackground-background {
+  background: transparent !important;
+  background-image: none !important;
+}
+/* ribbons: very slow drift, low opacity */
+.Root__main-view::before {
+  content: ""; position: absolute; inset: -8%; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.25' stop-color='%239cc2ff' stop-opacity='.9'/%3E%3Cstop offset='.5' stop-color='%23d6e6ff' stop-opacity='.95'/%3E%3Cstop offset='.75' stop-color='%232f7cf6' stop-opacity='.9'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232f7cf6' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%234f8ff7' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23cfe2ff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-100 820 C300 700 800 600 1700 120' stroke='url(%23a)' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M-100 900 C400 820 900 700 1700 300' stroke='url(%23a)' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M980 1100 C1060 800 1180 400 1100 -100' stroke='url(%23b)' stroke-width='30' stroke-linecap='round'/%3E%3Cpath d='M1250 1100 C1300 760 1400 420 1500 -100' stroke='url(%23b)' stroke-width='12' stroke-linecap='round'/%3E%3Cg stroke='%236f93d8' stroke-width='1.2' opacity='.7'%3E%3Cpath d='M-100 700 C300 640 900 480 1700 40'/%3E%3Cpath d='M200 1100 C500 800 900 420 1300 -100'/%3E%3Cpath d='M700 1100 C900 800 1100 500 1200 -100'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+  opacity: .30;
+  animation: iu-drift 70s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes iu-drift {
+  from { transform: translate3d(-2%, 1%, 0) rotate(0deg); }
+  to   { transform: translate3d(2.5%, -2%, 0) rotate(1.4deg); }
+}
+/* HUD corner squares + little version tag */
+.Root__main-view::after, .Root__right-sidebar::after, .Root__nav-bar::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    linear-gradient(var(--spice-text), var(--spice-text)) 0 0 / 7px 7px no-repeat,
+    linear-gradient(var(--spice-text), var(--spice-text)) 100% 0 / 7px 7px no-repeat,
+    linear-gradient(var(--spice-text), var(--spice-text)) 0 100% / 7px 7px no-repeat,
+    linear-gradient(var(--spice-text), var(--spice-text)) 100% 100% / 7px 7px no-repeat;
+}
+.Root__main-view::after {
+  content: "v1.0 // vectorheart"; display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: 0 16px 6px; box-sizing: border-box;
+  font: 600 9px var(--iu-mono); letter-spacing: .14em; color: var(--spice-subtext);
+}
+.Root__right-sidebar, .Root__nav-bar { position: relative; }
+
+/* ---------- frames: 1px lines instead of soft shadows ---------- */
 .Root__nav-bar, .Root__main-view, .Root__now-playing-bar, .Root__right-sidebar {
   border: 1px solid var(--iu-line) !important;
   box-shadow: none !important;
+  border-radius: 0 !important;
 }
-.Root__now-playing-bar { border-width: 1px 0 0 !important; }
-
-/* ruler under the top bar */
+.Root__now-playing-bar { border-width: 1px 0 0 !important; position: relative; }
+/* ruler ticks on the player bar */
+.Root__now-playing-bar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--iu-line) 0 1px, transparent 1px 10px) 0 0 / 100% 4px no-repeat,
+    repeating-linear-gradient(90deg, var(--iu-line) 0 1px, transparent 1px 50px) 0 0 / 100% 8px no-repeat;
+}
 .main-topBar-container {
-  background-color: var(--spice-main) !important;
+  background-color: transparent !important;
   background-image: repeating-linear-gradient(90deg, var(--iu-line) 0 1px, transparent 1px 10px) !important;
   background-size: 100% 5px !important;
   background-position: bottom !important;
   background-repeat: no-repeat !important;
 }
 
-/* --- square everything (no rounded corners) --- */
-.main-card-card, .main-card-imageContainer, .main-image-image,
-.main-cardImage-imageWrapper, .main-coverSlotExpanded-container,
-[data-testid="playlist-page"] img, button, input, textarea,
-.main-trackList-trackListRow, .x-searchInput-searchInputInput,
-[data-testid="play-button"], [role="button"], [role="dialog"], [role="menu"] {
+/* ---------- square everything (no rounded corners, no round play buttons) ---------- */
+button, input, textarea, [role="button"], [role="dialog"], [role="menu"], [role="tooltip"],
+.main-card-card, .main-card-imageContainer, .main-image-image, .main-cardImage-imageWrapper,
+.main-coverSlotExpanded-container, .main-trackList-trackListRow, .x-searchInput-searchInputInput,
+[data-testid="play-button"], [data-testid="play-button"] *,
+[data-testid="control-button-playpause"], [data-testid="control-button-playpause"] *,
+[data-encore-id="buttonPrimary"], [data-encore-id="buttonPrimary"] *,
+[data-encore-id^="chip"], img[src*="scdn.co"] {
   border-radius: 0 !important;
 }
-.main-card-card, [data-testid="now-playing-widget"] img {
-  border: 1px solid var(--spice-text) !important;
+/* thin frame around every cover (outline, so layout doesn't shift) */
+.Root__main-view img[src*="scdn.co"], .Root__nav-bar img[src*="scdn.co"],
+.Root__now-playing-bar img[src*="scdn.co"], .Root__right-sidebar img[src*="scdn.co"] {
+  outline: 1px solid var(--iu-line); outline-offset: -1px;
 }
-.main-card-card:hover { background: var(--spice-highlight) !important; }
 
-/* --- track rows --- */
-.main-trackList-trackListRow:hover { background: var(--spice-highlight) !important; }
+/* filter chips (All / Music / Podcasts): square outline, filled when selected */
+[data-encore-id^="chip"] {
+  background: transparent !important; color: var(--spice-text) !important;
+  border: 1px solid var(--iu-line) !important;
+  font-family: var(--iu-mono) !important; font-size: 11px !important; letter-spacing: .05em;
+}
+[data-encore-id^="chip"]:hover { border-color: var(--iu-blue) !important; }
+[data-encore-id^="chip"][aria-checked="true"], [data-encore-id^="chip"][aria-pressed="true"],
+[data-encore-id^="chip"][data-selected="true"] {
+  background: var(--spice-text) !important; color: var(--spice-main) !important;
+  border-color: var(--spice-text) !important;
+}
+
+/* ---------- track rows / cards ---------- */
+.main-trackList-trackListRow:hover, .main-card-card:hover { background: var(--spice-highlight) !important; }
 .main-trackList-selected, .main-trackList-active {
   background: var(--spice-highlight-elevated) !important;
   box-shadow: inset 3px 0 0 var(--iu-blue);
 }
-
-/* --- buttons & accents --- */
-.main-playButton-PlayButton, [data-testid="play-button"],
-.main-playPauseButton-button {
-  background: var(--spice-button) !important;
-  color: #fff !important;
-}
 a:hover, .main-nowPlayingWidget-trackInfo a:hover { color: var(--iu-blue) !important; }
 ::selection { background: var(--iu-blue); color: #fff; }
 
-/* --- progress / volume bars: thin line + square knob --- */
-.progress-bar, .x-progressBar-progressBarBg {
-  --progress-bar-height: 2px;
-  --progress-bar-radius: 0px;
-}
+/* ---------- progress / volume bars: thin line + square knob ---------- */
+.progress-bar, .x-progressBar-progressBarBg { --progress-bar-height: 2px; --progress-bar-radius: 0px; }
 .progress-bar { --fg-color: var(--spice-button); --bg-color: var(--iu-line); }
 .progress-bar__slider, .x-progressBar-sliderArea [role="slider"] {
-  border-radius: 0 !important;
-  background: var(--iu-blue) !important;
+  border-radius: 0 !important; background: var(--iu-blue) !important;
 }
 
-/* --- scrollbars --- */
+/* ---------- scrollbars ---------- */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--iu-line); border-radius: 0; }
 ::-webkit-scrollbar-thumb:hover { background: var(--iu-blue); }
+
+/* ---------- respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .Root__main-view::before { animation: none; }
+}

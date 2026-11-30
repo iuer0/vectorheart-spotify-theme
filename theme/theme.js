@@ -130,10 +130,6 @@
       ctx.beginPath(); ctx.moveTo(rx + Math.cos(aa) * rr, ry + Math.sin(aa) * rr);
       ctx.lineTo(rx + Math.cos(aa) * (rr + l), ry + Math.sin(aa) * (rr + l)); ctx.stroke();
     }
-    ctx.fillText("VECTORHEART", rx - rr * .6, ry + rr * 1.6);
-    ctx.fillText("// 227 · y2k", rx - rr * .6, ry + rr * 1.6 + 12);
-    let bxp = rx - rr * .6;
-    BARS.forEach((b, i) => { if (i % 2 === 0) ctx.fillRect(bxp, ry + rr * 1.6 + 20, b, 9); bxp += b + 1; });
     // escala de rectangles (dreta)
     const sx = W * .70, sy = H * .10;
     ctx.beginPath(); ctx.moveTo(sx, sy);

@@ -1,15 +1,18 @@
 # Vectorheart — a Spicetify theme
 
-A [Spicetify](https://spicetify.app) theme for the Spotify desktop client, based on the aesthetic Y2K Vectorheart.
+A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a **Y2K / HUD sci-fi** look: chrome glass ribbons and crystal shards drifting behind the interface, thin technical frames, rulers and monospace labels on a deep-blue (or paper-white) canvas. It is the same aesthetic as my personal page, [iuer0.com](https://iuer0.com).
 
-Two colour schemes:
+`y2k` · `cyber-y2k` · `hud` · `spicetify-theme` · `blue`
 
-| scheme  | look |
-|---------|------|
-| `day`   | paper-white background with a dotted grid, black ink, blue accent |
-| `night` | deep-blue background, light ink, the same blue accent |
+## What it looks like
 
-> **Status:** early version. Screenshots coming soon. Spotify changes its markup often, so some elements may need tweaking.
+- **Animated background.** A canvas behind the content draws slow, undulating chrome ribbons, hairlines, concentric rings and angular crystal shards. Everything in the foreground (covers, titles, tracks) sits on top of it, so it never hides information. It runs at ~30 fps, pauses when the window is hidden and stops entirely if your system asks for reduced motion.
+- **HUD frame.** 1 px outlines, small corner squares, a ruler along the top bar and the player, and a tiny `v1.0 // vectorheart` tag.
+- **Blue "sky".** A soft blue gradient and a dotted grid replace Spotify's dynamic album colours, also on album / playlist / artist banners and on the sticky top bar when you scroll.
+- **Square everything.** Square play/pause buttons, filter chips, covers and scrollbar knobs; section titles get a small blue square; Spotify's green becomes the theme blue.
+- **Two schemes.** `day` (paper white, black ink) and `night` (deep blue, light ink). The ribbons adapt to the scheme.
+
+<!-- screenshots: add them to /screenshots and link them here -->
 
 ## Install (Linux)
 
@@ -28,19 +31,19 @@ Two colour schemes:
 
    Spicetify needs write access to the Spotify folder, e.g. `sudo chmod a+wr -R /usr/share/spotify`. Use full paths (no `~`) in `config-xpui.ini`.
 
-3. Copy the theme and apply it:
+3. Get the theme and apply it. The theme lives in the `theme/` folder (`color.ini`, `user.css`, `theme.js`); a symlink keeps it up to date with `git pull`:
    ```bash
-   git clone https://github.com/iuer0/spicetify-iuer0.git
-   cp -r spicetify-iuer0/Iuer0 ~/.config/spicetify/Themes/
-   spicetify config current_theme Iuer0 color_scheme day
-   spicetify config inject_css 1 replace_colors 1 overwrite_assets 1
+   git clone https://github.com/iuer0/vectorheart-spotify-theme.git ~/vectorheart-spotify-theme
+   ln -s ~/vectorheart-spotify-theme/theme ~/.config/spicetify/Themes/Vectorheart
+   spicetify config current_theme Vectorheart color_scheme night
+   spicetify config inject_css 1 inject_theme_js 1 replace_colors 1 overwrite_assets 1
    spicetify backup apply
    ```
 
 Switch scheme at any time:
 
 ```bash
-spicetify config color_scheme night   # or: day
+spicetify config color_scheme day   # or: night
 spicetify apply
 ```
 
@@ -61,8 +64,9 @@ spicetify apply
 
 ## Notes
 
-- This is an unofficial modification of the Spotify client; it can break with updates.
+- Unofficial modification of the Spotify client; it can break with updates. Spotify changes its class names often, so if an element doesn't pick up the style, open an issue with its class name (`spicetify enable-devtools`, then Ctrl+Shift+I).
 - Fonts are loaded from Google Fonts (Inter, JetBrains Mono).
+- To tone the background down, lower the opacity in `theme/theme.js` (`cv.style.opacity`).
 
 ## License
 

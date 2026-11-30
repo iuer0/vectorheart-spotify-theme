@@ -12,7 +12,19 @@ A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a
 - **Square everything.** Square play/pause buttons, filter chips, covers and scrollbar knobs; section titles get a small blue square; Spotify's green becomes the theme blue.
 - **Two schemes.** `day` (paper white, black ink) and `night` (deep blue, light ink). The ribbons adapt to the scheme.
 
-<!-- screenshots: add them to /screenshots and link them here -->
+## Screenshots
+
+**Night** — home with the animated background (ribbons, hairlines and crystal shards behind the content):
+
+![Night home](screenshots/home-night.png)
+
+**Day** — same layout in the paper-white scheme:
+
+![Day home](screenshots/home-day.png)
+
+**Artist page (day)** — blue section squares, square chips, mono labels and the sticky top bar:
+
+![Artist page, day](screenshots/artist-day.png)
 
 ## Install (Linux)
 

@@ -147,7 +147,7 @@
   // --- escena de terra (com la pàgina, però més discreta): horitzó, reixeta en perspectiva i torres de vidre de línia fina ---
   const TOW = [[.045, .045, .17], [.1, .035, .26], [.155, .04, .13]];   // x, amplada, alçada (fraccions)
   function scene(t) {
-    const hy = H - Math.max(90, Math.min(150, H * .17)), vx = W * .5;
+    const hy = H - Math.max(110, Math.min(170, H * .2)), vx = W * .5;
     ctx.save();
     // reixeta del terra
     ctx.strokeStyle = C.hI; ctx.lineWidth = .6;
@@ -169,9 +169,9 @@
     const lg = ctx.createLinearGradient(0, 0, W, 0);
     lg.addColorStop(0, C.e0); lg.addColorStop(.2, C.hB); lg.addColorStop(.8, C.hB); lg.addColorStop(1, C.e0);
     ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
-    const fl = H - hy, x0 = W * .5;
-    rectWave(t, hy, hy + fl * .62, fl * .34, x0, 26, null, C.sE);
-    ctx.globalAlpha = .55; rectWave(t + 7, hy, hy + fl * .86, fl * .2, x0 + W * .08, 15, [3, 3], C.hB); ctx.globalAlpha = 1;
+    const fl = H - hy, x0 = W * .42;
+    rectWave(t, hy, hy + fl * .66, fl * .5, x0, 30, null, C.sE);
+    ctx.globalAlpha = .55; rectWave(t + 7, hy, hy + fl * .86, fl * .2, x0 + W * .1, 17, [3, 3], C.hB); ctx.globalAlpha = 1;
     ctx.restore();
     return hy;
   }
@@ -192,7 +192,13 @@
     }
     const g = ctx.createLinearGradient(x0, 0, W, 0);
     g.addColorStop(0, C.e0); g.addColorStop(.35, col); g.addColorStop(.85, col); g.addColorStop(1, C.e0);
-    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = g; ctx.lineWidth = dash ? 1.4 : 2.2; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
+    if (!dash) {   // blocs plens sota l'ona principal
+      ctx.lineTo(W, base + amp); ctx.lineTo(x0, base + amp); ctx.closePath();
+      const f = ctx.createLinearGradient(x0, 0, W, 0);
+      f.addColorStop(0, C.e0); f.addColorStop(.4, C.rB); f.addColorStop(.85, C.rB); f.addColorStop(1, C.e0);
+      ctx.fillStyle = f; ctx.fill();
+    }
   }
 
   // --- barres de so sobre l'horitzó ---

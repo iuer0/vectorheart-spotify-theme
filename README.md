@@ -1,4 +1,4 @@
-# Iuer0 — a Spicetify theme
+# Vectorheart — a Spicetify theme
 
 A [Spicetify](https://spicetify.app) theme for the Spotify desktop client, based on the aesthetic Y2K Vectorheart.
 

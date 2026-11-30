@@ -1,0 +1,103 @@
+/* Iuer0 — Spicetify theme · iuer0.com aesthetic (dotted grid, HUD frames, blue accent)
+   Colours come from color.ini (--spice-* variables), so both schemes share this file.
+   Spotify changes its markup often: if something looks off after an update, run
+   `spicetify backup apply` and open an issue. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --iu-blue: #2f7cf6;
+  --iu-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --iu-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --iu-line: color-mix(in srgb, var(--spice-text) 55%, transparent);
+  --iu-dot:  color-mix(in srgb, var(--spice-text) 16%, transparent);
+}
+
+/* --- typography --- */
+body, .Root { font-family: var(--iu-sans) !important; }
+h1, h2, .main-entityHeader-title, [data-testid="entityTitle"] {
+  font-family: var(--iu-sans) !important;
+  font-weight: 900 !important;
+  letter-spacing: -.05em !important;
+}
+.main-trackList-trackListHeaderRow,
+.main-trackList-rowSectionEnd,
+.playback-bar__progress-time-elapsed,
+.main-playbackBarRemainingTime-container,
+.main-nowPlayingBar-center time {
+  font-family: var(--iu-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: .04em;
+}
+
+/* --- dotted-grid background --- */
+.Root__main-view,
+.main-view-container,
+.main-home-content,
+.main-entityHeader-background,
+.main-actionBarBackground-background {
+  background-color: var(--spice-main) !important;
+  background-image: radial-gradient(var(--iu-dot) 1px, transparent 1.3px) !important;
+  background-size: 22px 22px !important;
+}
+
+/* --- HUD frames: 1px lines instead of soft shadows --- */
+.Root__nav-bar, .Root__main-view, .Root__now-playing-bar, .Root__right-sidebar {
+  border: 1px solid var(--iu-line) !important;
+  box-shadow: none !important;
+}
+.Root__now-playing-bar { border-width: 1px 0 0 !important; }
+
+/* ruler under the top bar */
+.main-topBar-container {
+  background-color: var(--spice-main) !important;
+  background-image: repeating-linear-gradient(90deg, var(--iu-line) 0 1px, transparent 1px 10px) !important;
+  background-size: 100% 5px !important;
+  background-position: bottom !important;
+  background-repeat: no-repeat !important;
+}
+
+/* --- square everything (no rounded corners) --- */
+.main-card-card, .main-card-imageContainer, .main-image-image,
+.main-cardImage-imageWrapper, .main-coverSlotExpanded-container,
+[data-testid="playlist-page"] img, button, input, textarea,
+.main-trackList-trackListRow, .x-searchInput-searchInputInput,
+[data-testid="play-button"], [role="button"], [role="dialog"], [role="menu"] {
+  border-radius: 0 !important;
+}
+.main-card-card, [data-testid="now-playing-widget"] img {
+  border: 1px solid var(--spice-text) !important;
+}
+.main-card-card:hover { background: var(--spice-highlight) !important; }
+
+/* --- track rows --- */
+.main-trackList-trackListRow:hover { background: var(--spice-highlight) !important; }
+.main-trackList-selected, .main-trackList-active {
+  background: var(--spice-highlight-elevated) !important;
+  box-shadow: inset 3px 0 0 var(--iu-blue);
+}
+
+/* --- buttons & accents --- */
+.main-playButton-PlayButton, [data-testid="play-button"],
+.main-playPauseButton-button {
+  background: var(--spice-button) !important;
+  color: #fff !important;
+}
+a:hover, .main-nowPlayingWidget-trackInfo a:hover { color: var(--iu-blue) !important; }
+::selection { background: var(--iu-blue); color: #fff; }
+
+/* --- progress / volume bars: thin line + square knob --- */
+.progress-bar, .x-progressBar-progressBarBg {
+  --progress-bar-height: 2px;
+  --progress-bar-radius: 0px;
+}
+.progress-bar { --fg-color: var(--spice-button); --bg-color: var(--iu-line); }
+.progress-bar__slider, .x-progressBar-sliderArea [role="slider"] {
+  border-radius: 0 !important;
+  background: var(--iu-blue) !important;
+}
+
+/* --- scrollbars --- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--iu-line); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--iu-blue); }

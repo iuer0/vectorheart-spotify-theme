@@ -18,15 +18,15 @@ The screenshots use sample content (made-up albums and artists), so they only sh
 
 **Night** — home with the animated background (ribbons over the warped blue mesh, behind the content):
 
-![Night home](screenshots/home-night.png)
+![Night home](screenshots/home-night-v2.png)
 
 **Playlist (night)** — banner with the theme's blue sky instead of the cover colour, framed cover, mono label, square play button and HUD ruler:
 
-![Playlist, night](screenshots/playlist-night.png)
+![Playlist, night](screenshots/playlist-night-v2.png)
 
 **Day** — same layout in the paper-white scheme:
 
-![Day home](screenshots/home-day.png)
+![Day home](screenshots/home-day-v2.png)
 
 ## Install (Linux)
 

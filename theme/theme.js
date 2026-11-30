@@ -143,6 +143,90 @@
     ctx.restore();
   }
 
+
+  // --- escena de terra (com la pàgina, però més discreta): horitzó, reixeta en perspectiva i torres de vidre de línia fina ---
+  const TOW = [[.045, .045, .17], [.1, .035, .26], [.155, .04, .13], [.9, .04, .2], [.95, .035, .12]];   // x, amplada, alçada (fraccions)
+  function scene() {
+    const hy = H - Math.max(90, Math.min(150, H * .17)), vx = W * .5;
+    ctx.save();
+    // reixeta del terra
+    ctx.strokeStyle = C.hI; ctx.lineWidth = .6;
+    for (let i = 1; i <= 7; i++) { const y = hy + (H - hy) * Math.pow(i / 7, 2); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    for (let j = -10; j <= 10; j++) { ctx.beginPath(); ctx.moveTo(vx + j * 8, hy); ctx.lineTo(vx + j * W * .09, H); ctx.stroke(); }
+    // torres: caixes de vidre en wireframe sobre l'horitzó
+    for (const [fx, fw, fh] of TOW) {
+      const x = W * fx, w = W * fw, h = H * fh, dx = w * .35, dy = -w * .22;
+      ctx.fillStyle = C.rB; ctx.globalAlpha = .35; ctx.fillRect(x, hy - h, w, h); ctx.globalAlpha = 1;
+      ctx.strokeStyle = C.hud; ctx.globalAlpha = .55; ctx.lineWidth = .7;
+      ctx.strokeRect(x, hy - h, w, h);
+      ctx.beginPath(); ctx.moveTo(x, hy - h); ctx.lineTo(x + dx, hy - h + dy); ctx.lineTo(x + w + dx, hy - h + dy); ctx.lineTo(x + w, hy - h);
+      ctx.moveTo(x + w + dx, hy - h + dy); ctx.lineTo(x + w + dx, hy + dy); ctx.lineTo(x + w, hy); ctx.stroke();
+      ctx.globalAlpha = .3;
+      for (let k = 1; k < 5; k++) { const yy = hy - h + h * k / 5; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+    // esfera petita amb gàbia, flotant sobre l'horitzó (dreta)
+    const sr = Math.min(W, H) * .045, scx = W * .8, scy = hy - sr * 1.9;
+    ctx.strokeStyle = C.hud; ctx.globalAlpha = .6; ctx.lineWidth = .7;
+    ctx.beginPath(); ctx.arc(scx, scy, sr, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(scx, scy, sr, sr * .32, 0, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(scx, scy, sr * .32, sr, 0, 0, 7); ctx.stroke();
+    ctx.globalAlpha = 1;
+    // línia d'horitzó
+    const lg = ctx.createLinearGradient(0, 0, W, 0);
+    lg.addColorStop(0, C.e0); lg.addColorStop(.2, C.hB); lg.addColorStop(.8, C.hB); lg.addColorStop(1, C.e0);
+    ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+    ctx.restore();
+    return hy;
+  }
+
+  // --- barres de so sobre l'horitzó ---
+  // Spicetify dóna l'anàlisi d'àudio de la cançó (segments amb to i volum); les barres la segueixen segons el temps de reproducció.
+  // Si no n'hi ha, fan una simulació suau. Només es mouen mentre sona música.
+  let SEG = null, segUri = null, eqLvl = 0;
+  async function loadAnalysis() {
+    try {
+      const uri = Spicetify.Player.data.item.uri;
+      if (uri === segUri) return; segUri = uri; SEG = null;
+      const d = await Spicetify.getAudioData();
+      if (segUri === uri && d && d.segments && d.segments.length) SEG = d.segments;
+    } catch (e) { SEG = null; }
+  }
+  (function hook() {
+    if (window.Spicetify && Spicetify.Player && Spicetify.Player.addEventListener && Spicetify.getAudioData) {
+      Spicetify.Player.addEventListener("songchange", loadAnalysis); loadAnalysis();
+    } else setTimeout(hook, 600);
+  })();
+  function playing() { try { return !!(window.Spicetify && Spicetify.Player && Spicetify.Player.isPlaying()); } catch (e) { return false; } }
+  function segAt(sec) {   // cerca binària del segment que sona ara
+    let lo = 0, hi = SEG.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (SEG[m].start <= sec) lo = m; else hi = m - 1; }
+    return SEG[lo];
+  }
+  function eq(t, hy) {
+    const on = playing();
+    eqLvl += ((on ? 1 : 0) - eqLvl) * (on ? .08 : .05);
+    const bw = 3, step = 7, n = Math.floor(W / step), c = (n - 1) / 2, maxH = H * .06;
+    let seg = null, k = 0;
+    if (SEG && on) {
+      try { const sec = Spicetify.Player.getProgress() / 1000; seg = segAt(sec); k = Math.min(1, (sec - seg.start) / Math.max(.05, seg.duration)); } catch (e) { seg = null; }
+    }
+    ctx.fillStyle = C.hB;
+    for (let i = 0; i < n; i++) {
+      let a;
+      if (seg) {
+        const bp = (1 - Math.abs(i - c) / c) * 11, b0 = Math.floor(bp), b1 = Math.min(11, b0 + 1), p = seg.pitches[b0] * (1 - (bp - b0)) + seg.pitches[b1] * (bp - b0);
+        const loud = Math.max(0, Math.min(1, (seg.loudness_max + 40) / 40));
+        a = Math.pow(p, 1.2) * loud * (1 - .35 * k);
+      } else {
+        const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;
+        a = Math.max(0, .5 + .5 * v) * .7;
+      }
+      const h = 1.5 + maxH * eqLvl * a, x = i * step + (W - n * step) / 2;
+      ctx.fillRect(x, hy - 1 - h, bw, h);
+    }
+  }
+
   let last = 0;
   function frame(ms) {
     if (!REDUCED) requestAnimationFrame(frame);
@@ -151,6 +235,7 @@
     const t = ms / 1000;
     colors();
     ctx.clearRect(0, 0, W, H);
+    const hy = scene(); eq(t, hy);
     const cx = W * .56, cy = H * .35, L = Math.max(W, H) * 1.7;
     for (const h of HAIR) {
       const pts = path(h, t, cx, cy, L, 40);

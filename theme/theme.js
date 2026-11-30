@@ -144,108 +144,30 @@
   }
 
 
-  // --- escena de terra (com la pàgina, però més discreta): horitzó, reixeta en perspectiva i torres de vidre de línia fina ---
-  const TOW = [[.045, .045, .17], [.1, .035, .26], [.155, .04, .13]];   // x, amplada, alçada (fraccions)
-  function scene(t) {
-    const hy = H - Math.max(110, Math.min(170, H * .2)), vx = W * .5;
+  // --- malla ondulada: una reixeta blava deformada com un tros de tela (només línies fines, per darrere de tot) ---
+  function mesh(t) {
+    const NX = 34, NY = 20, S = 36, w = W * 1.3, h = H * 1.25;
     ctx.save();
-    // reixeta del terra
-    ctx.strokeStyle = C.hI; ctx.lineWidth = .6;
-    for (let i = 1; i <= 7; i++) { const y = hy + (H - hy) * Math.pow(i / 7, 2); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    for (let j = -10; j <= 10; j++) { ctx.beginPath(); ctx.moveTo(vx + j * 8, hy); ctx.lineTo(vx + j * W * .09, H); ctx.stroke(); }
-    // torres: caixes de vidre en wireframe sobre l'horitzó
-    for (const [fx, fw, fh] of TOW) {
-      const x = W * fx, w = W * fw, h = H * fh, dx = w * .35, dy = -w * .22;
-      ctx.fillStyle = C.rB; ctx.globalAlpha = .35; ctx.fillRect(x, hy - h, w, h); ctx.globalAlpha = 1;
-      ctx.strokeStyle = C.hud; ctx.globalAlpha = .55; ctx.lineWidth = .7;
-      ctx.strokeRect(x, hy - h, w, h);
-      ctx.beginPath(); ctx.moveTo(x, hy - h); ctx.lineTo(x + dx, hy - h + dy); ctx.lineTo(x + w + dx, hy - h + dy); ctx.lineTo(x + w, hy - h);
-      ctx.moveTo(x + w + dx, hy - h + dy); ctx.lineTo(x + w + dx, hy + dy); ctx.lineTo(x + w, hy); ctx.stroke();
-      ctx.globalAlpha = .3;
-      for (let k = 1; k < 5; k++) { const yy = hy - h + h * k / 5; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
-      ctx.globalAlpha = 1;
+    ctx.strokeStyle = C.hB; ctx.lineWidth = .8; ctx.globalAlpha = .75;
+    const pt = (u, v) => {
+      const x = (u - .5) * w, y = (v - .5) * h;
+      // camp de desplaçament suau: dues ones lentes que creuen la reixeta i la plegen
+      const dx = 70 * Math.sin(v * 3.2 + u * 1.4 + t * .22) + 28 * Math.sin(v * 7 - t * .3);
+      const dy = 85 * Math.sin(u * 2.6 - v * 1.2 + t * .26) + 24 * Math.sin(u * 6 + t * .35);
+      const sq = 1 - .22 * Math.sin(u * 2.4 + t * .15 + v);   // comprimeix les cel·les com en perspectiva
+      return [W * .5 + x * sq + dx, H * .5 + y + dy];
+    };
+    for (let i = 0; i <= NX; i++) {        // línies verticals
+      ctx.beginPath();
+      for (let k = 0; k <= S; k++) { const [x, y] = pt(i / NX, k / S); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
     }
-    // línia d'horitzó
-    const lg = ctx.createLinearGradient(0, 0, W, 0);
-    lg.addColorStop(0, C.e0); lg.addColorStop(.2, C.hB); lg.addColorStop(.8, C.hB); lg.addColorStop(1, C.e0);
-    ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
-    const fl = H - hy, x0 = W * .42;
-    rectWave(t, hy, hy + fl * .66, fl * .5, x0, 30, null, C.sE);
-    ctx.globalAlpha = .55; rectWave(t + 7, hy, hy + fl * .86, fl * .2, x0 + W * .1, 17, [3, 3], C.hB); ctx.globalAlpha = 1;
+    for (let j = 0; j <= NY; j++) {        // línies horitzontals
+      ctx.beginPath();
+      for (let k = 0; k <= S; k++) { const [x, y] = pt(k / S, j / NY); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
     ctx.restore();
-    return hy;
-  }
-
-  // --- ones rectangulars que avancen d'esquerra a dreta (a baix a la dreta, sobre el terra) ---
-  const PULSE = Array.from({ length: 40 }, () => ({ w: rnd(10, 38), l: Math.floor(rnd(0, 4)) }));
-  const PULSE_LEN = PULSE.reduce((a, p) => a + p.w, 0);
-  function rectWave(t, hy, base, amp, x0, speed, dash, col) {
-    const off = (t * speed) % PULSE_LEN;   // el patró es desplaça cap a la dreta
-    ctx.beginPath();
-    let x = x0 - off, i = 0, first = true;
-    // comença abans de x0 per tenir el patró ja en marxa
-    while (x > x0 - PULSE_LEN) x -= PULSE_LEN;
-    for (let guard = 0; x < W && guard < 400; guard++, i++) {
-      const p = PULSE[i % PULSE.length], y = base - p.l / 3 * amp, xa = Math.max(x0, x), xb = Math.min(W, x + p.w);
-      if (xb > xa) { if (first) { ctx.moveTo(xa, y); first = false; } else ctx.lineTo(xa, y); ctx.lineTo(xb, y); }
-      x += p.w;
-    }
-    const g = ctx.createLinearGradient(x0, 0, W, 0);
-    g.addColorStop(0, C.e0); g.addColorStop(.35, col); g.addColorStop(.85, col); g.addColorStop(1, C.e0);
-    ctx.strokeStyle = g; ctx.lineWidth = dash ? 1.4 : 2.2; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
-    if (!dash) {   // blocs plens sota l'ona principal
-      ctx.lineTo(W, base + amp); ctx.lineTo(x0, base + amp); ctx.closePath();
-      const f = ctx.createLinearGradient(x0, 0, W, 0);
-      f.addColorStop(0, C.e0); f.addColorStop(.4, C.rB); f.addColorStop(.85, C.rB); f.addColorStop(1, C.e0);
-      ctx.fillStyle = f; ctx.fill();
-    }
-  }
-
-  // --- barres de so sobre l'horitzó ---
-  // Spicetify dóna l'anàlisi d'àudio de la cançó (segments amb to i volum); les barres la segueixen segons el temps de reproducció.
-  // Si no n'hi ha, fan una simulació suau. Només es mouen mentre sona música.
-  let SEG = null, segUri = null, eqLvl = 0;
-  async function loadAnalysis() {
-    try {
-      const uri = Spicetify.Player.data.item.uri;
-      if (uri === segUri) return; segUri = uri; SEG = null;
-      const d = await Spicetify.getAudioData();
-      if (segUri === uri && d && d.segments && d.segments.length) SEG = d.segments;
-    } catch (e) { SEG = null; }
-  }
-  (function hook() {
-    if (window.Spicetify && Spicetify.Player && Spicetify.Player.addEventListener && Spicetify.getAudioData) {
-      Spicetify.Player.addEventListener("songchange", loadAnalysis); loadAnalysis();
-    } else setTimeout(hook, 600);
-  })();
-  function playing() { try { return !!(window.Spicetify && Spicetify.Player && Spicetify.Player.isPlaying()); } catch (e) { return false; } }
-  function segAt(sec) {   // cerca binària del segment que sona ara
-    let lo = 0, hi = SEG.length - 1;
-    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (SEG[m].start <= sec) lo = m; else hi = m - 1; }
-    return SEG[lo];
-  }
-  function eq(t, hy) {
-    const on = playing();
-    eqLvl += ((on ? 1 : 0) - eqLvl) * (on ? .08 : .05);
-    const bw = 3, step = 7, n = Math.floor(W / step), c = (n - 1) / 2, maxH = H * .06;
-    let seg = null, k = 0;
-    if (SEG && on) {
-      try { const sec = Spicetify.Player.getProgress() / 1000; seg = segAt(sec); k = Math.min(1, (sec - seg.start) / Math.max(.05, seg.duration)); } catch (e) { seg = null; }
-    }
-    ctx.fillStyle = C.hB;
-    for (let i = 0; i < n; i++) {
-      let a;
-      if (seg) {
-        const bp = (1 - Math.abs(i - c) / c) * 11, b0 = Math.floor(bp), b1 = Math.min(11, b0 + 1), p = seg.pitches[b0] * (1 - (bp - b0)) + seg.pitches[b1] * (bp - b0);
-        const loud = Math.max(0, Math.min(1, (seg.loudness_max + 40) / 40));
-        a = Math.pow(p, 1.2) * loud * (1 - .35 * k);
-      } else {
-        const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;
-        a = Math.max(0, .5 + .5 * v) * .7;
-      }
-      const h = 1.5 + maxH * eqLvl * a, x = i * step + (W - n * step) / 2;
-      ctx.fillRect(x, hy - 1 - h, bw, h);
-    }
   }
 
   let last = 0;
@@ -256,7 +178,7 @@
     const t = ms / 1000;
     colors();
     ctx.clearRect(0, 0, W, H);
-    const hy = scene(t); eq(t, hy);
+    mesh(t);
     const cx = W * .56, cy = H * .35, L = Math.max(W, H) * 1.7;
     for (const h of HAIR) {
       const pts = path(h, t, cx, cy, L, 40);

@@ -66,7 +66,7 @@ h1, h2, .main-entityHeader-title, [data-testid="entityTitle"] {
 }
 /* ribbons: very slow drift, low opacity */
 /* cintes animades: canvas #iu-fx injectat per theme.js */
-#iu-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+#iu-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
 /* HUD corner squares + little version tag */
 .Root__main-view::after, .Root__right-sidebar::after, .Root__nav-bar::after {

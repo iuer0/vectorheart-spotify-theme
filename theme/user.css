@@ -197,3 +197,17 @@ a:hover, .main-nowPlayingWidget-trackInfo a:hover { color: var(--iu-blue) !impor
 }
 /* barra d'accions: línia fina en lloc de degradat */
 .main-actionBar-ActionBarRow { border-bottom: 1px solid var(--iu-dot); }
+
+/* Barra superior enganxada en fer scroll: mateix aspecte que el tema, sense el color de la portada */
+.main-topBar-background, .main-topBar-overlay, [class*="topBar-background"] {
+  background: color-mix(in srgb, var(--iu-blue) 14%, var(--spice-main)) !important;
+  background-color: color-mix(in srgb, var(--iu-blue) 14%, var(--spice-main)) !important;
+  opacity: 1 !important;
+}
+.main-topBar-container, .main-topBar-topbarContent {
+  border-bottom: 1px solid var(--iu-line);
+  box-shadow: inset 3px 0 0 var(--iu-blue);
+}
+.main-topBar-topbarContentWrapper [data-encore-id="type"], .main-topBar-topbarContent h2, .main-topBar-topbarContent span {
+  font-family: var(--iu-mono); letter-spacing: .04em; color: var(--spice-text) !important;
+}

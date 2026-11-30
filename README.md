@@ -1,12 +1,12 @@
 # Vectorheart — a Spicetify theme
 
-A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a **Y2K / HUD sci-fi** look: chrome glass ribbons and crystal shards drifting behind the interface, thin technical frames, rulers and monospace labels on a deep-blue (or paper-white) canvas. It is the same aesthetic as my personal page, [iuer0.com](https://iuer0.com).
+A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a **Y2K / HUD sci-fi** look: chrome glass ribbons and a warped blue wireframe mesh drifting behind the interface, thin technical frames, rulers and monospace labels on a deep-blue (or paper-white) canvas. It is the same aesthetic as my personal page, [iuer0.com](https://iuer0.com).
 
 `y2k` · `cyber-y2k` · `hud` · `spicetify-theme` · `blue`
 
 ## What it looks like
 
-- **Animated background.** A canvas behind the content draws slow, undulating chrome ribbons, hairlines, concentric rings and angular crystal shards. Everything in the foreground (covers, titles, tracks) sits on top of it, so it never hides information. It runs at ~30 fps, pauses when the window is hidden and stops entirely if your system asks for reduced motion.
+- **Animated background.** A canvas behind the content draws slow, undulating chrome ribbons over a warped blue grid, plus hairlines and concentric rings. Everything in the foreground (covers, titles, tracks) sits on top of it, so it never hides information. It runs at ~30 fps, pauses when the window is hidden and stops entirely if your system asks for reduced motion.
 - **HUD frame.** 1 px outlines, small corner squares, a ruler along the top bar and the player, and a tiny `v1.0 // vectorheart` tag.
 - **Blue "sky".** A soft blue gradient and a dotted grid replace Spotify's dynamic album colours, also on album / playlist / artist banners and on the sticky top bar when you scroll.
 - **Square everything.** Square play/pause buttons, filter chips, covers and scrollbar knobs; section titles get a small blue square; Spotify's green becomes the theme blue.
@@ -14,7 +14,9 @@ A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a
 
 ## Screenshots
 
-**Night** — home with the animated background (ribbons, hairlines and crystal shards behind the content):
+The screenshots use sample content (made-up albums and artists), so they only show the theme.
+
+**Night** — home with the animated background (ribbons over the warped blue mesh, behind the content):
 
 ![Night home](screenshots/home-night.png)
 
@@ -25,10 +27,6 @@ A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a
 **Day** — same layout in the paper-white scheme:
 
 ![Day home](screenshots/home-day.png)
-
-**Artist page (day)** — blue section squares, square chips, mono labels and the sticky top bar:
-
-![Artist page, day](screenshots/artist-day.png)
 
 ## Install (Linux)
 

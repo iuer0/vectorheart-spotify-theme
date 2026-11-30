@@ -18,6 +18,10 @@ A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a
 
 ![Night home](screenshots/home-night.png)
 
+**Playlist (night)** — banner with the theme's blue sky instead of the cover colour, framed cover, mono label, square play button and HUD ruler:
+
+![Playlist, night](screenshots/playlist-night.png)
+
 **Day** — same layout in the paper-white scheme:
 
 ![Day home](screenshots/home-day.png)

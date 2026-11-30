@@ -145,8 +145,8 @@
 
 
   // --- escena de terra (com la pàgina, però més discreta): horitzó, reixeta en perspectiva i torres de vidre de línia fina ---
-  const TOW = [[.045, .045, .17], [.1, .035, .26], [.155, .04, .13], [.9, .04, .2], [.95, .035, .12]];   // x, amplada, alçada (fraccions)
-  function scene() {
+  const TOW = [[.045, .045, .17], [.1, .035, .26], [.155, .04, .13]];   // x, amplada, alçada (fraccions)
+  function scene(t) {
     const hy = H - Math.max(90, Math.min(150, H * .17)), vx = W * .5;
     ctx.save();
     // reixeta del terra
@@ -165,19 +165,34 @@
       for (let k = 1; k < 5; k++) { const yy = hy - h + h * k / 5; ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
       ctx.globalAlpha = 1;
     }
-    // esfera petita amb gàbia, flotant sobre l'horitzó (dreta)
-    const sr = Math.min(W, H) * .045, scx = W * .8, scy = hy - sr * 1.9;
-    ctx.strokeStyle = C.hud; ctx.globalAlpha = .6; ctx.lineWidth = .7;
-    ctx.beginPath(); ctx.arc(scx, scy, sr, 0, 7); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(scx, scy, sr, sr * .32, 0, 0, 7); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(scx, scy, sr * .32, sr, 0, 0, 7); ctx.stroke();
-    ctx.globalAlpha = 1;
     // línia d'horitzó
     const lg = ctx.createLinearGradient(0, 0, W, 0);
     lg.addColorStop(0, C.e0); lg.addColorStop(.2, C.hB); lg.addColorStop(.8, C.hB); lg.addColorStop(1, C.e0);
     ctx.strokeStyle = lg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+    const fl = H - hy, x0 = W * .5;
+    rectWave(t, hy, hy + fl * .62, fl * .34, x0, 26, null, C.sE);
+    ctx.globalAlpha = .55; rectWave(t + 7, hy, hy + fl * .86, fl * .2, x0 + W * .08, 15, [3, 3], C.hB); ctx.globalAlpha = 1;
     ctx.restore();
     return hy;
+  }
+
+  // --- ones rectangulars que avancen d'esquerra a dreta (a baix a la dreta, sobre el terra) ---
+  const PULSE = Array.from({ length: 40 }, () => ({ w: rnd(10, 38), l: Math.floor(rnd(0, 4)) }));
+  const PULSE_LEN = PULSE.reduce((a, p) => a + p.w, 0);
+  function rectWave(t, hy, base, amp, x0, speed, dash, col) {
+    const off = (t * speed) % PULSE_LEN;   // el patró es desplaça cap a la dreta
+    ctx.beginPath();
+    let x = x0 - off, i = 0, first = true;
+    // comença abans de x0 per tenir el patró ja en marxa
+    while (x > x0 - PULSE_LEN) x -= PULSE_LEN;
+    for (let guard = 0; x < W && guard < 400; guard++, i++) {
+      const p = PULSE[i % PULSE.length], y = base - p.l / 3 * amp, xa = Math.max(x0, x), xb = Math.min(W, x + p.w);
+      if (xb > xa) { if (first) { ctx.moveTo(xa, y); first = false; } else ctx.lineTo(xa, y); ctx.lineTo(xb, y); }
+      x += p.w;
+    }
+    const g = ctx.createLinearGradient(x0, 0, W, 0);
+    g.addColorStop(0, C.e0); g.addColorStop(.35, col); g.addColorStop(.85, col); g.addColorStop(1, C.e0);
+    ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]);
   }
 
   // --- barres de so sobre l'horitzó ---
@@ -235,7 +250,7 @@
     const t = ms / 1000;
     colors();
     ctx.clearRect(0, 0, W, H);
-    const hy = scene(); eq(t, hy);
+    const hy = scene(t); eq(t, hy);
     const cx = W * .56, cy = H * .35, L = Math.max(W, H) * 1.7;
     for (const h of HAIR) {
       const pts = path(h, t, cx, cy, L, 40);

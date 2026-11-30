@@ -130,10 +130,6 @@
       ctx.beginPath(); ctx.moveTo(rx + Math.cos(aa) * rr, ry + Math.sin(aa) * rr);
       ctx.lineTo(rx + Math.cos(aa) * (rr + l), ry + Math.sin(aa) * (rr + l)); ctx.stroke();
     }
-    ctx.fillText("VECTORHEART", rx - rr * .6, ry + rr * 1.6);
-    ctx.fillText("// 227 · y2k", rx - rr * .6, ry + rr * 1.6 + 12);
-    let bxp = rx - rr * .6;
-    BARS.forEach((b, i) => { if (i % 2 === 0) ctx.fillRect(bxp, ry + rr * 1.6 + 20, b, 9); bxp += b + 1; });
     // escala de rectangles (dreta)
     const sx = W * .70, sy = H * .10;
     ctx.beginPath(); ctx.moveTo(sx, sy);
@@ -147,6 +143,33 @@
     ctx.restore();
   }
 
+
+  // --- malla ondulada: una reixeta blava deformada com un tros de tela (només línies fines, per darrere de tot) ---
+  function mesh(t) {
+    const NX = 34, NY = 20, S = 36, w = W * 1.3, h = H * 1.25;
+    ctx.save();
+    ctx.strokeStyle = C.hB; ctx.lineWidth = .8; ctx.globalAlpha = .75;
+    const pt = (u, v) => {
+      const x = (u - .5) * w, y = (v - .5) * h;
+      // camp de desplaçament suau: dues ones lentes que creuen la reixeta i la plegen
+      const dx = 70 * Math.sin(v * 3.2 + u * 1.4 + t * .22) + 28 * Math.sin(v * 7 - t * .3);
+      const dy = 85 * Math.sin(u * 2.6 - v * 1.2 + t * .26) + 24 * Math.sin(u * 6 + t * .35);
+      const sq = 1 - .22 * Math.sin(u * 2.4 + t * .15 + v);   // comprimeix les cel·les com en perspectiva
+      return [W * .5 + x * sq + dx, H * .5 + y + dy];
+    };
+    for (let i = 0; i <= NX; i++) {        // línies verticals
+      ctx.beginPath();
+      for (let k = 0; k <= S; k++) { const [x, y] = pt(i / NX, k / S); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+    for (let j = 0; j <= NY; j++) {        // línies horitzontals
+      ctx.beginPath();
+      for (let k = 0; k <= S; k++) { const [x, y] = pt(k / S, j / NY); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   let last = 0;
   function frame(ms) {
     if (!REDUCED) requestAnimationFrame(frame);
@@ -155,6 +178,7 @@
     const t = ms / 1000;
     colors();
     ctx.clearRect(0, 0, W, H);
+    mesh(t);
     const cx = W * .56, cy = H * .35, L = Math.max(W, H) * 1.7;
     for (const h of HAIR) {
       const pts = path(h, t, cx, cy, L, 40);

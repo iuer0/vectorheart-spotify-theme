@@ -169,3 +169,31 @@ a:hover, .main-nowPlayingWidget-trackInfo a:hover { color: var(--iu-blue) !impor
 .main-view-container__scroll-node-child section > div {
   background-color: transparent !important; background-image: none !important;
 }
+
+/* ── Banner d'àlbums / playlists / artistes: sense el color de la portada ── */
+[class*="main-entityHeader-background"], [class*="entityHeader-overlay"],
+.main-entityHeader-backgroundColor, .main-actionBar-background, .main-entityHeader-container::before {
+  background: linear-gradient(180deg,
+      color-mix(in srgb, var(--iu-blue) 30%, var(--spice-main)) 0,
+      color-mix(in srgb, var(--iu-blue) 10%, transparent) 100%) !important;
+  background-color: transparent !important;
+  filter: none !important; opacity: 1 !important;
+}
+/* línia HUD sota el banner + marca blava a l'esquerra */
+.main-entityHeader-container, [class*="entityHeader-container"] {
+  position: relative;
+  border-bottom: 1px solid var(--iu-line);
+  box-shadow: inset 3px 0 0 var(--iu-blue);
+}
+/* portada: marc fi, sense ombra tova */
+[class*="entityHeader-image"], [class*="entityHeader"] img[src*="scdn.co"], [class*="entityHeader"] img[src*="spotifycdn"] {
+  box-shadow: none !important; outline: 1px solid var(--iu-line); outline-offset: 4px; border-radius: 0 !important;
+}
+/* tipus ("Public Playlist", "Album"…) en mono, majúscules i amb quadradet */
+[class*="entityHeader"] span[data-encore-id="type"]:first-of-type,
+[class*="entityHeader-container"] h2[data-encore-id="type"], .main-entityHeader-subtitle {
+  font-family: var(--iu-mono) !important; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--iu-blue) !important; font-weight: 500 !important;
+}
+/* barra d'accions: línia fina en lloc de degradat */
+.main-actionBar-ActionBarRow { border-bottom: 1px solid var(--iu-dot); }

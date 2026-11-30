@@ -97,25 +97,6 @@
   }
 
 
-  // --- cristalls angulosos (estètica Y2K chrome / vector shards) ---
-  const SH = Array.from({ length: 20 }, () => ({
-    a: rnd(0, Math.PI * 2), len: .15 + Math.pow(Math.random(), 1.6) * .7, wid: rnd(.014, .055),
-    r0: rnd(0, .03), p: rnd(0, 6), v: rnd(.15, .4), k: Math.random() < .25
-  }));
-  const BARS = Array.from({ length: 34 }, () => (Math.random() < .5 ? 1 : 2) + (Math.random() < .2 ? 2 : 0));
-  function shard(cx, cy, s, t, R) {
-    const a = s.a + Math.sin(t * .07 + s.p) * .05 + t * .004;
-    const len = R * s.len * (1 + .05 * Math.sin(t * s.v + s.p)), w = R * s.wid, r0 = R * s.r0;
-    const ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
-    const bx = cx + ca * r0, by = cy + sa * r0, tx = cx + ca * len, ty = cy + sa * len;
-    const mx_ = bx + ca * len * .35, my_ = by + sa * len * .35;
-    ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
-    ctx.fillStyle = C.sL; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(bx - nx * w * .8, by - ny * w * .8); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
-    ctx.fillStyle = s.k ? C.sK : C.sD; ctx.fill();
-    ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(bx - nx * w * .8, by - ny * w * .8);
-    ctx.strokeStyle = C.sE; ctx.lineWidth = .8; ctx.stroke();
-  }
   function hud(t) {
     ctx.save();
     ctx.strokeStyle = C.hud; ctx.fillStyle = C.hud; ctx.lineWidth = .8;
@@ -191,8 +172,6 @@
       ctx.beginPath(); ctx.ellipse(cx, cy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
     }
     hud(t);
-    const bx0 = W * .80, by0 = H * .58, R = Math.min(W, H) * .75;
-    for (const sh of SH) shard(bx0, by0, sh, t, R);
     for (const r of RIB2) ribbon(r, t, W * .86, H * .8, Math.max(W, H) * .55);
     for (const r of RIB) ribbon(r, t, cx, cy, L * .8);
   }

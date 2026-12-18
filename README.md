@@ -1,6 +1,6 @@
 # Vectorheart — a Spicetify theme
 
-A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a **Y2K / HUD sci-fi** look: chrome glass ribbons and a warped blue wireframe mesh drifting behind the interface, thin technical frames, rulers and monospace labels on a deep-blue (or paper-white) canvas. It is the same aesthetic as my personal page, [iuer0.com](https://iuer0.com).
+A [Spicetify](https://spicetify.app) theme for the Spotify desktop client with a **Y2K / HUD sci-fi** look: chrome glass ribbons and a warped blue wireframe mesh drifting behind the interface, thin technical frames, rulers and monospace labels on a deep-blue (or paper-white) canvas.
 
 `y2k` · `cyber-y2k` · `hud` · `spicetify-theme` · `blue`
 
